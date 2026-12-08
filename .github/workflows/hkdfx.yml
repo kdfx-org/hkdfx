@@ -1,17 +1,17 @@
-name: hkdf
+name: hkdfx
 
 on:
   pull_request:
     paths:
-      - ".github/workflows/hkdf.yml"
-      - "hkdf/**"
+      - ".github/workflows/hkdfx.yml"
+      - "hkdfx/**"
       - "Cargo.*"
   push:
     branches: master
 
 defaults:
   run:
-    working-directory: hkdf
+    working-directory: hkdfx
 
 env:
   CARGO_INCREMENTAL: 0

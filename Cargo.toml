@@ -3,7 +3,7 @@ resolver = "3"
 members = [
     "ansi-x963-kdf",
     "bake-kdf",
-    "hkdf",
+    "hkdfx",
     "kbkdf",
     "one-step-kdf"
 ]

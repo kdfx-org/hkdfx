@@ -1,10 +1,10 @@
 [package]
-name = "hkdf"
+name = "hkdfx"
 version = "0.13.0"
-authors = ["RustCrypto Developers"]
+authors = ["Eduardo Miller"]
 license = "MIT OR Apache-2.0"
-homepage = "https://github.com/RustCrypto/KDFs/"
-repository = "https://github.com/RustCrypto/KDFs/"
+homepage = "https://github.com/kdfx-org/hkdfx/"
+repository = "https://github.com/kdfx-org/hkdfx/"
 description = "HMAC-based Extract-and-Expand Key Derivation Function (HKDF)"
 keywords = ["crypto", "HKDF", "KDF"]
 categories = ["cryptography", "no-std"]

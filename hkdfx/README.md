@@ -15,7 +15,7 @@ The most common way to use HKDF is as follows: you provide the Initial Key Mater
 
 ```rust
 use sha2::Sha256;
-use hkdf::Hkdf;
+use hkdfx::Hkdf;
 use hex_literal::hex;
 
 let ikm = hex!("0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b");
@@ -39,7 +39,7 @@ Normally the PRK (Pseudo-Random Key) remains hidden within the HKDF object, but 
 
 ```rust
 use sha2::Sha256;
-use hkdf::Hkdf;
+use hkdfx::Hkdf;
 use hex_literal::hex;
 
 let ikm = hex!("0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b");
@@ -61,7 +61,7 @@ as usual.
 
 ```rust
 use sha2::Sha256;
-use hkdf::Hkdf;
+use hkdfx::Hkdf;
 use hex_literal::hex;
 
 let salt = hex!("000102030405060708090a0b0c");
@@ -102,15 +102,15 @@ dual licensed as above, without any additional terms or conditions.
 
 [//]: # (badges)
 
-[crate-image]: https://img.shields.io/crates/v/hkdf.svg
+[crate-image]: https://img.shields.io/crates/v/hkdfx.svg
 [crate-link]: https://crates.io/crates/hkdf
-[docs-image]: https://docs.rs/hkdf/badge.svg
-[docs-link]: https://docs.rs/hkdf/
+[docs-image]: https://docs.rs/hkdfx/badge.svg
+[docs-link]: https://docs.rs/hkdfx/
 [license-image]: https://img.shields.io/badge/license-Apache2.0/MIT-blue.svg
 [rustc-image]: https://img.shields.io/badge/rustc-1.85+-blue.svg
 [chat-image]: https://img.shields.io/badge/zulip-join_chat-blue.svg
 [chat-link]: https://rustcrypto.zulipchat.com/#narrow/stream/260043-KDFs
-[build-image]: https://github.com/RustCrypto/KDFs/workflows/hkdf/badge.svg?branch=master&event=push
+[build-image]: https://github.com/RustCrypto/KDFs/workflows/hkdfx/badge.svg?branch=master&event=push
 [build-link]: https://github.com/RustCrypto/KDFs/actions?query=workflow:hkdf
 
 [//]: # (links)
