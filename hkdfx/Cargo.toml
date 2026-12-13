@@ -1,6 +1,6 @@
-[package]
+﻿[package]
 name = "hkdfx"
-version = "0.13.0"
+version = "0.13.1"
 authors = ["Eduardo Miller"]
 license = "MIT OR Apache-2.0"
 homepage = "https://github.com/kdfx-org/hkdfx/"
@@ -12,20 +12,20 @@ readme = "README.md"
 edition = "2024"
 rust-version = "1.85"
 
+[features]
+default = []
+std = ["dep:warm-cache"]
+
 [dependencies]
 hmac = "0.13"
-
-# optional dependencies
 kdf = { version = "0.1", optional = true }
+warm-cache = { version = "0.1", optional = true }
 
 [dev-dependencies]
 blobby = "0.4"
 hex-literal = "1"
 sha1 = { version = "0.11", default-features = false }
 sha2 = { version = "0.11", default-features = false }
-
-[lints]
-workspace = true
 
 [package.metadata.docs.rs]
 all-features = true

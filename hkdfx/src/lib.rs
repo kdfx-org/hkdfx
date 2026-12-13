@@ -6,6 +6,9 @@
 )]
 #![cfg_attr(docsrs, feature(doc_cfg))]
 
+#[cfg(feature = "std")]
+extern crate std;
+
 use hmac::{
     Hmac, SimpleHmac,
     digest::{Output, OutputSizeUser, array::typenum::Unsigned},
@@ -13,6 +16,9 @@ use hmac::{
 
 mod errors;
 mod hmac_impl;
+
+#[cfg(feature = "std")]
+pub use warm_cache::warm;
 
 pub use errors::{InvalidLength, InvalidPrkLength};
 pub use hmac;
@@ -48,6 +54,8 @@ impl<H: HmacImpl> GenericHkdfExtract<H> {
     /// Initiates the HKDF-Extract context with the given optional salt
     #[must_use]
     pub fn new(salt: Option<&[u8]>) -> Self {
+        #[cfg(feature = "std")]
+        warm_cache::arm();
         let default_salt = Output::<H>::default();
         let salt = salt.unwrap_or(&default_salt);
         let hmac = H::new_from_slice(salt);
@@ -102,6 +110,8 @@ impl<H: HmacImpl> GenericHkdf<H> {
     /// common constructor.
     #[must_use]
     pub fn new(salt: Option<&[u8]>, ikm: &[u8]) -> Self {
+        #[cfg(feature = "std")]
+        warm_cache::arm();
         let (_, hkdf) = Self::extract(salt, ikm);
         hkdf
     }
@@ -118,6 +128,8 @@ impl<H: HmacImpl> GenericHkdf<H> {
             return Err(InvalidPrkLength);
         }
         let hmac = H::new_from_slice(prk);
+        #[cfg(feature = "std")]
+        warm_cache::arm();
         Ok(Self { hmac })
     }
 
